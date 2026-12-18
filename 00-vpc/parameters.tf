@@ -58,3 +58,10 @@ resource "aws_ssm_parameter" "elastic_ip_id" {
   type        = "String"
   value       = aws_eip.nat.id
 }
+
+resource "aws_ssm_parameter" "nat_gateway_id" {
+  name        = "/${var.project_name}/${var.environment}/nat_gateway_id"
+  description = "nat_gateway_id"
+  type        = "String"
+  value       = aws_nat_gateway.main.id
+}
