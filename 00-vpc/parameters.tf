@@ -12,7 +12,7 @@ resource "aws_ssm_parameter" "vpc_id" {
   
 }
 
-resource "aws_ssm_parameter" "vpc_cidr" {
+resource "aws_ssm_parameter" "vpc_cidr_id" {
     name="${var.project_name}/${var.environment}/vpc_cidr"
     description = "VPC CIDR for Roboshop"
     type="String"
