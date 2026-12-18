@@ -51,3 +51,10 @@ resource "aws_ssm_parameter" "internet_gateway_id" {
   type        = "String"
   value       = aws_internet_gateway.main.id
 }
+
+resource "aws_ssm_parameter" "elastic_ip_id" {
+  name        = "/${var.project_name}/${var.environment}/elastic_ip_id"
+  description = "elastic ip id"
+  type        = "String"
+  value       = aws_eip.main.id
+}
