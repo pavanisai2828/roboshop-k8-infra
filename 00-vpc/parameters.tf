@@ -1,5 +1,5 @@
 resource "aws_ssm_parameter" "vpc_id" {
-    name="${var.project_name}/${var.environment}/vpc_id"
+    name="/${var.project_name}/${var.environment}/vpc_id"
     description = "VPC ID for Roboshop"
     type="String"
     value=aws_vpc.main.id
@@ -29,7 +29,7 @@ resource "aws_ssm_parameter" "vpc_cidr" {
 }
 
 resource "aws_ssm_parameter" "public_subnet_ids" {
-    name="${var.project_name}/${var.environment}/public_subnet_ids"
+    name="/${var.project_name}/${var.environment}/public_subnet_ids"
     description = "Public subnet ID"
     type="StringList"
     value=join(",",aws_subnet.public[*].id)
@@ -43,4 +43,11 @@ resource "aws_ssm_parameter" "private_subnet_ids" {
   description = "Private subnet IDs"
   type        = "StringList"
   value       = join(",", aws_subnet.private[*].id)
+}
+
+resource "aws_ssm_parameter" "internet_gateway_id" {
+  name        = "/${var.project_name}/${var.environment}/internet_gateway_id"
+  description = "internet gateway id"
+  type        = "String"
+  value       = aws_internet_gateway.main.id
 }

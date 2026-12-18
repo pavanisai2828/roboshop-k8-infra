@@ -19,3 +19,8 @@ output "private_subnets" {
     value= aws_subnet.private[*].id
   
 }
+
+output "internet_gateway_id" {
+    value= aws_internet_gateway.main.id
+  
+}
