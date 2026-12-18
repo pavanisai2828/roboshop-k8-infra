@@ -26,6 +26,6 @@ output "internet_gateway_id" {
 }
 
 output "elastic_ip_id" {
-    value = aws_eip.main.id
+    value = aws_eip.nat.id
     
 }

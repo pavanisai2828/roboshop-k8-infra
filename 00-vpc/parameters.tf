@@ -56,5 +56,5 @@ resource "aws_ssm_parameter" "elastic_ip_id" {
   name        = "/${var.project_name}/${var.environment}/elastic_ip_id"
   description = "elastic ip id"
   type        = "String"
-  value       = aws_eip.main.id
+  value       = aws_eip.nat.id
 }
