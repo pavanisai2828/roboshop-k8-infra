@@ -1,7 +1,7 @@
 resource "aws_ssm_parameter" "vpc_id" {
     name="${var.project_name}/${var.environment}/vpc_id"
     description = "VPC ID for Roboshop"
-    type = string
+    type="String"
     value=aws_vpc.main.id
 
     tags = {
@@ -15,8 +15,8 @@ resource "aws_ssm_parameter" "vpc_id" {
 resource "aws_ssm_parameter" "vpc_cidr" {
     name="${var.project_name}/${var.environment}/vpc_cidr"
     description = "VPC CIDR for Roboshop"
-    type = string
-    value=aws_vpc.main.vpc_cidr
+    type="String"
+    value=aws_vpc.main.cidr_block
 
     tags = {
         Name= "VPC CIDR for Roboshop"
