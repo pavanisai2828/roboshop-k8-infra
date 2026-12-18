@@ -7,7 +7,9 @@ resource "aws_subnet" "public" {
     
     tags={
         Name="${var.project_name}-${var.environment}-public-${count.index+1}"
+        "kubernetes.io/role/elb" = "1"
     }
+   
 
   
 }
