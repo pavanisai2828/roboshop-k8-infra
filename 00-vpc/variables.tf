@@ -26,4 +26,14 @@ variable "availability_zones" {
     type= list(string)
 
 }
+variable "public_subnet_cidrs" {
+    description = "Public subnet CIDR values"
+    type = list(string)
+  
+}
 
+variable "private_subnet_cidrs" {
+    description = "Private subnet CIDR values"
+    type = list(string)
+  
+}

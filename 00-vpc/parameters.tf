@@ -27,3 +27,20 @@ resource "aws_ssm_parameter" "vpc_cidr" {
 
   
 }
+
+resource "aws_ssm_parameter" "public_subnet_ids" {
+    name="${var.project_name}/${var.environment}/public_subnet_ids"
+    description = "Public subnet ID"
+    type="StringList"
+    value=join(",",aws_subnet.public[*].id)
+  
+
+  
+}
+
+resource "aws_ssm_parameter" "private_subnet_ids" {
+  name        = "/${var.project_name}/${var.environment}/private_subnet_ids"
+  description = "Private subnet IDs"
+  type        = "StringList"
+  value       = join(",", aws_subnet.private[*].id)
+}
