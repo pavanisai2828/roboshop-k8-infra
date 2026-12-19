@@ -9,4 +9,7 @@ resource "aws_eks_node_group" "main" {
     min_size     = 2
     max_size     = 3
   }
+  depends_on = [
+    aws_iam_role_policy_attachment.worker_node_cni_policy
+  ]
 }
