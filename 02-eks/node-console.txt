@@ -1,0 +1,176 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[0m[35m[40m[2J[01;01H[=3h[2J[01;01H[0m[37m[40m  Booting `Amazon Linux (6.18.65-133.195.amzn2023.x86_64) 2023'
+
+[    3.337239] RPC: Registered named UNIX socket transport module.
+[    3.337948] RPC: Registered udp transport module.
+[    3.338626] RPC: Registered tcp transport module.
+[    3.339223] RPC: Registered tcp-with-tls transport module.
+[    3.339993] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    3.435266] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    3.436669] ACPI: button: Power Button [PWRF]
+[    3.437191] input: Sleep Button as /devices/platform/LNXSLPBN:00/input/input1
+[    3.453320] ACPI: button: Sleep Button [SLPF]
+[    3.476583] ena 0000:00:05.0: Elastic Network Adapter (ENA) v2.17.4g
+[    3.491807] ena 0000:00:05.0: ENA device version: 0.10
+[    3.492428] ena 0000:00:05.0: ENA controller version: 0.0.1 implementation version 1
+[    3.502928] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    3.504153] i8042: Warning: Keylock active
+[    3.506941] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    3.507499] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    3.582808] ena 0000:00:05.0: LLQ is not supported Fallback to host mode policy.
+[    3.595963] ena 0000:00:05.0: Elastic Network Adapter (ENA) found at mem c0400000, mac addr 02:ff:c7:8e:aa:dd
+[    3.611048] nvme nvme0: using unchecked data buffer
+[    3.616208] ena 0000:00:05.0 ens5: renamed from eth0
+[    3.794431] zram_generator::config[1887]: zram0: system has too much memory (3835MB), limit is 800MB, ignoring.
+[    5.501475] nodeadm-internal[1985]: info boot-book/hook.go:40 Waiting for consistent network interfaces..
+[    5.555391] nodeadm-internal[1985]: info system/networking.go:97 checking link states...
+[    5.563958] nodeadm-internal[1985]: info system/networking.go:145 secondary link unmanaged {"linkName": "lo"}
+[    5.565766] nodeadm-internal[1985]: info system/networking.go:129 link configured {"linkName": "ens5"}
+[    5.567368] nodeadm-internal[1985]: info boot-book/hook.go:44 Completed boot hook!
+[    5.858613] nodeadm[2000]: info init/init.go:56 Checking user is root..
+[    5.860025] nodeadm[2000]: info init/init.go:66 Loading configuration.. {"configSource": ["imds://user-data"], "configCache": "/run/eks/nodeadm/config.json"}
+[    5.862378] nodeadm[2000]: warn cli/config.go:25 failed to load cached config {"error": "open /run/eks/nodeadm/config.json: no such file or directory"}
+[    5.892604] nodeadm[2000]: info init/init.go:76 Setting up nodeadm environment aspect...
+[    5.894046] nodeadm[2000]: info init/init.go:85 Enriching configuration..
+[    5.895259] nodeadm[2000]: info init/init.go:169 Detecting OS distro..
+[    5.896454] nodeadm[2000]: info init/init.go:175 Detected OS distro {"distro": "al2023"}
+[    5.897823] nodeadm[2000]: info init/init.go:177 Fetching kubelet version..
+[    5.898946] nodeadm[2000]: info kubelet/version.go:30 Reading kubelet version from file {"path": "/etc/eks/kubelet-version.txt"}
+[    5.900751] nodeadm[2000]: info init/init.go:183 Fetched kubelet version {"version": "v1.37.3"}
+[    5.902136] nodeadm[2000]: info init/init.go:184 Fetching instance details..
+[    5.914601] nodeadm[2000]: SDK 2026/12/19 14:41:56 DEBUG attempting waiter request, attempt count: 1
+[    6.148779] nodeadm[2000]: info init/init.go:214 Instance details populated {"details": {"id":"i-03a70a5ccd94f8637","region":"us-east-1","type":"t3.medium","availabilityZone":"us-east-1a","mac":"02:ff:c7:8e:aa:dd","privateDnsName":"ip-10-0-11-89.ec2.internal"}}
+[    6.152635] nodeadm[2000]: info init/init.go:215 Fetching default options...
+[    6.153839] nodeadm[2000]: info init/init.go:219 Default options populated {"defaults": {"sandboxImage":"localhost/kubernetes/pause:latest"}}
+[    6.155936] nodeadm[2000]: info init/init.go:90 Loaded configuration {"config": {"metadata":{},"spec":{"cluster":{"name":"roboshop-dev","apiServerEndpoint":"https://C51CEEBE290E5159751410F820380EDD.gr7.us-east-1.eks.amazonaws.com","certificateAuthority":"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNakNDQWhxZ0F3SUJBZ0lSQUsreERiZy9xb1ZCM3Z2V2d0YStrSjB3RFFZSktvWklodmNOQVFFTEJRQXcKSnpFUU1BNEdBMVVFQ2hNSFFWZFRJRVZMVXpFVE1CRUdBMVVFQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeQpNVGt3TnpFd01qTmFGdzB6TVRFeU1UZ3dOekV3TWpOYU1DY3hFREFPQmdOVkJBb1RCMEZYVXlCRlMxTXhFekFSCkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUIKQVFENDU4TUJqQXV2UjBsc0VEVWE0YzUvVHVBNVNoUVI1ODI2Q0tlQWt5aUdlb1FQZjcyUmI4RUtQaHZkTHc3VgpyVHVKcUE4QWZMbWU1RHEvNW1OL3hlSlhUYkpLdTVlNklvczBSU2Y2SVpKVjB6OVJzQWRRVzNRV3VjVzlaQjdhCi9aY1NtUWtmVTV0YWtOdVlIdXFlNkdMcjByTFZKVEhsV2dSNWFZRE95amZoaW1Bb29mMGZrUUs0eU5VWjI1UzAKM0QrRGNTTnRGRzhZVXUrTmZkZ3VjNURrdURaZHo4SWN0MnFFcEx6aHpiSHl1aDVEd0tDUWk2NzRycmVVZkJNQwpPbEtIU[2026-12-19T14:41:57.279979]mQyQnBIZWJvc0MvaHd4Q2FvelFTN3dFUVVZU05kY0w4L2hzS1ZvZVoyWGlOYmd3MUkwZHJNOEF4Vko0Ckx4ZmEwa1FvdVhMdlFwcnlIQVlqTEJENUFnTUJBQUdqV1RCWE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlYKSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUXIwMnhnNzJkM3U3VFovSDZkUDBRTGIxWjlmREFWQmdOVgpIUkVFRGpBTWdncHJkV0psY201bGRHVnpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJyQUtZRjBIUVRmZFZ0CktNbWN2VDAyZXhaQytHZ28xMENzQ2tEOFc1bWg5b3ZlbFAwZzN0ZWZJdkhtMWNEbGlxTEpoTVhobnNrZ29ST24KdWx1azlrRFFjZWhncnVlN3htN2QvaFJISnB6MHVuY25CeWVkSzR6UUpZQVRWQTArWnU3SW53QUFnS0VaSkpMRQpaTC9VcDhCR2EyemZXQmZwaU8zUm9pRW56TVluQkVUTkVhNTdqWkM4aDBUTUN5Y1hINTNJWE8rQ1ZnUWI3SDRwClpUQzFha0xyRmUzUUFWdGdnOEhCbjZycXEyNUZPdzZyL05UdGE0WDk1dEN2Y25QeXdsNEJYc2FFQWpHQzdJVnkKY0xpc3hYc0d3SjlvL3k4OHFGenU1UW1HVzMyWndhZ0daTkRHTVU1N29aTm9pWHhINVB0S1RJOVNaWHZYTEUwdQozSWR2U21qTgotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==","cidr":"172.20.0.0/16"},"containerd":{},"instance":{"localStorage":{},"storage":{},"network":{}},"kubelet":{"config":{"clusterDNS":["172.20.0.10"],"maxPods":17},"flags":[[2026-12-19T14:41:57.280009]"--node-labels=eks.amazonaws.com/nodegroup-image=ami-0c4b9ef5f9400717a,eks.amazonaws.com/capacityType=ON_DEMAND,eks.amazonaws.com/nodegroup=roboshop-dev-ng"]},"nvidiaContainerRuntime":{}},"status":{"instance":{"id":"i-03a70a5ccd94f8637","region":"us-east-1","type":"t3.medium","availabilityZone":"us-east-1a","mac":"02:ff:c7:8e:aa:dd","privateDnsName":"ip-10-0-11-89.ec2.internal"},"default":{"sandboxImage":"localhost/kubernetes/pause:latest"},"kubeletVersion":"v1.37.3","osDistro":"al2023"}}}
+[    6.192538] nodeadm[2000]: info init/init.go:92 Validating configuration..
+[    6.193890] nodeadm[2000]: info init/init.go:97 Creating daemon manager..
+[    6.195227] nodeadm[2000]: info init/init.go:121 Setting up system config aspects...
+[    6.196564] nodeadm[2000]: info init/init.go:265 Setting up system aspect.. {"name": "instance-environment"}
+[    6.198058] nodeadm[2000]: info system/environment.go:75 No environment variables to configure
+[    6.199416] nodeadm[2000]: info init/init.go:269 Set up system aspect {"name": "instance-environment"}
+[    6.201003] nodeadm[2000]: info init/init.go:265 Setting up system aspect.. {"name": "resolve"}
+[    6.202473] nodeadm[2000]: info init/init.go:269 Set up system aspect {"name": "resolve"}
+[    6.203929] nodeadm[2000]: info init/init.go:265 Setting up system aspect.. {"name": "feature-marker"}
+[    6.205429] nodeadm[2000]: info init/init.go:269 Set up system aspect {"name": "feature-marker"}
+[    6.206781] nodeadm[2000]: info init/init.go:265 Setting up system aspect.. {"name": "nvidia-container-runtime"}
+[    6.208396] nodeadm[2000]: info init/init.go:269 Set up system aspect {"name": "nvidia-container-runtime"}
+[    6.209913] nodeadm[2000]: info init/init.go:132 Configuring daemons...
+[    6.211028] nodeadm[2000]: info init/init.go:230 Configuring daemon... {"name": "containerd"}
+[    6.212522] nodeadm[2000]: info containerd/base_runtime_spec.go:20 Writing containerd base runtime spec... {"path": "/etc/containerd/base-runtime-spec.json"}
+[    6.214651] nodeadm[2000]: info containerd/version.go:33 Reading containerd version from file {"path": "/etc/eks/containerd-version.txt"}
+[    6.216729] nodeadm[2000]: info containerd/config.go:82 Writing containerd config to file.. {"path": "/etc/containerd/config.toml"}
+[    6.218558] nodeadm[2000]: info init/init.go:234 Configured daemon {"name": "containerd"}
+[    6.219921] nodeadm[2000]: info init/init.go:230 Configuring daemon... {"name": "kubelet"}
+[    6.221253] nodeadm[2000]: info kubelet/config.go:252 Setup IP for node {"ip": "10.0.11.89"}
+[    6.222635] nodeadm[2000]: info kubelet/config.go:371 Writing kubelet config to file.. {"path": "/etc/kubernetes/kubelet/config.json"}
+[    6.224484] nodeadm[2000]: info kubelet/config.go:396 Writing user kubelet config to drop-in file.. {"path": "/etc/kubernetes/kubelet/config.json.d/40-nodeadm.conf"}
+[    6.227391] nodeadm[2000]: info init/init.go:234 Configured daemon {"name": "kubelet"}
+[    6.229052] nodeadm[2000]: info init/init.go:160 done! {"duration": 0.373465602}
+[    6.810818] cloud-init[2008]: Cloud-init v. 22.2.2 running 'init' at Sat, 19 Dec 2026 14:41:56 +0000. Up 6.78 seconds.
+[    6.866008] cloud-init[2008]: ci-info: ++++++++++++++++++++++++++++++++++++++Net device info++++++++++++++++++++++++++++++++++++++
+[    6.868056] cloud-init[2008]: ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+[    6.869931] cloud-init[2008]: ci-info: | Device |  Up  |          Address           |      Mask     | Scope  |     Hw-Address    |
+[    6.871843] cloud-init[2008]: ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+[    6.873645] cloud-init[2008]: ci-info: |  ens5  | True |         10.0.11.89         | 255.255.255.0 | global | 02:ff:c7:8e:aa:dd |
+[    6.875444] cloud-init[2008]: ci-info: |  ens5  | True | fe80::ff:c7ff:fe8e:aadd/64 |       .       |  link  | 02:ff:c7:8e:aa:dd |
+[    6.877259] cloud-init[2008]: ci-info: |   lo   | True |         127.0.0.1          |   255.0.0.0   |  host  |         .         |
+[    6.879115] cloud-init[2008]: ci-info: |   lo   | True |          ::1/128           |       .       |  host  |         .         |
+[    6.880908] cloud-init[2008]: ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+[    6.882776] cloud-init[2008]: ci-info: +++++++++++++++++++++++++++++Route IPv4 info+++++++++++++++++++++++++++++
+[    6.884488] cloud-init[2008]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    6.886063] cloud-init[2008]: ci-info: | Route | Destination |  Gateway  |     Genmask     | Interface | Flags |
+[    6.887646] cloud-init[2008]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    6.889290] cloud-init[2008]: ci-info: |   0   |   0.0.0.0   | 10.0.11.1 |     0.0.0.0     |    ens5   |   UG  |
+[    6.890931] cloud-init[2008]: ci-info: |   1   |   10.0.0.2  | 10.0.11.1 | 255.255.255.255 |    ens5   |  UGH  |
+[    6.892565] cloud-init[2008]: ci-info: |   2   |  10.0.11.0  |  0.0.0.0  |  255.255.255.0  |    ens5   |   U   |
+[    6.894120] cloud-init[2008]: ci-info: |   3   |  10.0.11.1  |  0.0.0.0  | 255.255.255.255 |    ens5   |   UH  |
+[    6.895723] cloud-init[2008]: ci-info: +-------+-------------+-----------+-----------------+-----------+-------+
+[    6.897240] cloud-init[2008]: ci-info: +++++++++++++++++++Route IPv6 info+++++++++++++++++++
+[    6.898601] cloud-init[2008]: ci-info: +-------+-------------+---------+-----------+-------+
+[    6.899985] cloud-init[2008]: ci-info: | Route | Destination | Gateway | Interface | Flags |
+[    6.901428] cloud-init[2008]: ci-info: +-------+-------------+---------+-----------+-------+
+[    6.902805] cloud-init[2008]: ci-info: |   0   |  fe80::/64  |    ::   |    ens5   |   U   |
+[    6.904162] cloud-init[2008]: ci-info: |   2   |    local    |    ::   |    ens5   |   U   |
+[    6.905498] cloud-init[2008]: ci-info: |   3   |  multicast  |    ::   |    ens5   |   U   |
+[    6.906879] cloud-init[2008]: ci-info: +-------+-------------+---------+-----------+-------+
+[    7.320205] cloud-init[2008]: 2026-12-19 14:41:57,505 - __init__.py[WARNING]: Unhandled unknown content-type (application/node.eks.aws) userdata: 'b'---'...'
+[    7.669985] cloud-init[2008]: Generating public/private ed25519 key pair.
+[    7.671331] cloud-init[2008]: Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+[    7.672792] cloud-init[2008]: Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+[    7.674178] cloud-init[2008]: The key fingerprint is:
+[    7.675038] cloud-init[2008]: SHA256:dUNWaoBjzQl6UiR/qzCXdF6XWnSteY0Tl0BFxewPqXs root@ip-10-0-11-89.ec2.internal
+[    7.676596] cloud-init[2008]: The key's randomart image is:
+[    7.677488] cloud-init[2008]: +--[ED25519 256]--+
+[    7.678270] cloud-init[2008]: |      ..+=..++*=*|
+[    7.679094] cloud-init[2008]: |       =+ ++ o.+=|
+[    7.679879] cloud-init[2008]: |      o.+.+ * +O.|
+[    7.680700] cloud-init[2008]: |       + * = =B +|
+[    7.690193] cloud-init[2008]: |      o S o .. +.|
+[    7.691151] cloud-init[2008]: |       + .  .   .|
+[    7.692060] cloud-init[2008]: |        .    .   |
+[    7.692915] cloud-init[2008]: |            . E  |
+[    7.693765] cloud-init[2008]: |             .   |
+[    7.694628] cloud-init[2008]: +----[SHA256]-----+
+[    7.695475] cloud-init[2008]: Generating public/private ecdsa key pair.
+[    7.696630] cloud-init[2008]: Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+[    7.698066] cloud-init[2008]: Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+[    7.699501] cloud-init[2008]: The key fingerprint is:
+[    7.700506] cloud-init[2008]: SHA256:75pTsgD47hUhosKPxRfad/LU+/6AgR6rdUqfmvcUW90 root@ip-10-0-11-89.ec2.internal
+[    7.702214] cloud-init[2008]: The key's randomart image is:
+[    7.703208] cloud-init[2008]: +---[ECDSA 256]---+
+[    7.704134] cloud-init[2008]: |                 |
+[    7.704992] cloud-init[2008]: |                 |
+[    7.705850] cloud-init[2008]: |  .....          |
+[    7.706708] cloud-init[2008]: |..o.+...  o     o|
+[    7.707568] cloud-init[2008]: |o. = +.oS= o . .E|
+[    7.708419] cloud-init[2008]: |. + o o.B.+ + +  |
+[    7.709266] cloud-init[2008]: | . o  .. X.+ +   |
+[    7.710148] cloud-init[2008]: |    ..  *o=.+ .  |
+[    7.711002] cloud-init[2008]: |   ..  .o*+oo+.. |
+[    7.711922] cloud-init[2008]: +----[SHA256]-----+
+[    8.233049] cloud-init[2087]: Cloud-init v. 22.2.2 running 'modules:config' at Sat, 19 Dec 2026 14:41:58 +0000. Up 8.12 seconds.
+2026/12/19 14:41:58Z: SSM Agent unable to acquire credentials: <error>no valid credentials could be retrieved for ec2 identity. Default Host Management Err: error calling RequestManagedInstanceRoleToken: operation error SSM: RequestManagedInstanceRoleToken, https response error StatusCode: 400, RequestID: ac6f01ae-89ff-4820-922a-12f99040030f, api error AccessDeniedException: Systems Manager's instance management role is not configured for account: 138086456948</error>
+[    8.638903] cloud-init[2095]: Cloud-init v. 22.2.2 running 'modules:final' at Sat, 19 Dec 2026 14:41:58 +0000. Up 8.58 seconds.
+ci-info: no authorized SSH keys fingerprints found for user ec2-user.
+<14>Dec 19 14:41:58 cloud-init: #############################################################
+<14>Dec 19 14:41:58 cloud-init: -----BEGIN SSH HOST KEY FINGERPRINTS-----
+<14>Dec 19 14:41:58 cloud-init: 256 SHA256:75pTsgD47hUhosKPxRfad/LU+/6AgR6rdUqfmvcUW90 root@ip-10-0-11-89.ec2.internal (ECDSA)
+<14>Dec 19 14:41:58 cloud-init: 256 SHA256:dUNWaoBjzQl6UiR/qzCXdF6XWnSteY0Tl0BFxewPqXs root@ip-10-0-11-89.ec2.internal (ED25519)
+<14>Dec 19 14:41:58 cloud-init: -----END SSH HOST KEY FINGERPRINTS-----
+<14>Dec 19 14:41:58 cloud-init: #############################################################
+-----BEGIN SSH HOST KEY KEYS-----
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJ2sIAV3R0fXC+LIBgB0U1X/poKidVUi5aZxpYCk69USsq+jy7k1U5AXQWZrVPUxVQgdeeZIJ4qOWtBQfILYVNI= root@ip-10-0-11-89.ec2.internal
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnPCtms80CwXorV/tsWAv92YuJOG6gAEs8+BtHZvTCa root@ip-10-0-11-89.ec2.internal
+-----END SSH HOST KEY KEYS-----
+[    8.769503] cloud-init[2095]: Cloud-init v. 22.2.2 finished at Sat, 19 Dec 2026 14:41:58 +0000. Datasource DataSourceEc2.  Up 8.76 seconds
+[    8.880977] nodeadm[2108]: info init/init.go:56 Checking user is root..
+[    8.882219] nodeadm[2108]: info init/init.go:66 Loading configuration.. {"configSource": ["imds://user-data", "file:///etc/eks/nodeadm.d/"], "configCache": "/run/eks/nodeadm/config.json"}
+[    8.889827] nodeadm[2108]: warn configprovider/chain.go:30 Encountered error in config provider {"error": "no config found in directory"}
+[    8.891900] nodeadm[2108]: info init/init.go:76 Setting up nodeadm environment aspect...
+[    8.893223] nodeadm[2108]: info init/init.go:90 Loaded configuration {"config": {"metadata":{},"spec":{"cluster":{"name":"roboshop-dev","apiServerEndpoint":"https://C51CEEBE290E5159751410F820380EDD.gr7.us-east-1.eks.amazonaws.com","certificateAuthority":"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNakNDQWhxZ0F3SUJBZ0lSQUsreERiZy9xb1ZCM3Z2V2d0YStrSjB3RFFZSktvWklodmNOQVFFTEJRQXcKSnpFUU1BNEdBMVVFQ2hNSFFWZFRJRVZMVXpFVE1CRUdBMVVFQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeQpNVGt3TnpFd01qTmFGdzB6TVRFeU1UZ3dOekV3TWpOYU1DY3hFREFPQmdOVkJBb1RCMEZYVXlCRlMxTXhFekFSCkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUIKQVFENDU4TUJqQXV2UjBsc0VEVWE0YzUvVHVBNVNoUVI1ODI2Q0tlQWt5aUdlb1FQZjcyUmI4RUtQaHZkTHc3VgpyVHVKcUE4QWZMbWU1RHEvNW1OL3hlSlhUYkpLdTVlNklvczBSU2Y2SVpKVjB6OVJzQWRRVzNRV3VjVzlaQjdhCi9aY1NtUWtmVTV0YWtOdVlIdXFlNkdMcjByTFZKVEhsV2dSNWFZRE95amZoaW1Bb29mMGZrUUs0eU5VWjI1UzAKM0QrRGNTTnRGRzhZVXUrTmZkZ3VjNURrdURaZHo4SWN0MnFFcEx6aHpiSHl1aDVEd0tDUWk2NzRycmVVZkJNQwpPbEtIU[2026-12-19T14:41:59.979959]mQyQnBIZWJvc0MvaHd4Q2FvelFTN3dFUVVZU05kY0w4L2hzS1ZvZVoyWGlOYmd3MUkwZHJNOEF4Vko0Ckx4ZmEwa1FvdVhMdlFwcnlIQVlqTEJENUFnTUJBQUdqV1RCWE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlYKSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUXIwMnhnNzJkM3U3VFovSDZkUDBRTGIxWjlmREFWQmdOVgpIUkVFRGpBTWdncHJkV0psY201bGRHVnpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJyQUtZRjBIUVRmZFZ0CktNbWN2VDAyZXhaQytHZ28xMENzQ2tEOFc1bWg5b3ZlbFAwZzN0ZWZJdkhtMWNEbGlxTEpoTVhobnNrZ29ST24KdWx1azlrRFFjZWhncnVlN3htN2QvaFJISnB6MHVuY25CeWVkSzR6UUpZQVRWQTArWnU3SW53QUFnS0VaSkpMRQpaTC9VcDhCR2EyemZXQmZwaU8zUm9pRW56TVluQkVUTkVhNTdqWkM4aDBUTUN5Y1hINTNJWE8rQ1ZnUWI3SDRwClpUQzFha0xyRmUzUUFWdGdnOEhCbjZycXEyNUZPdzZyL05UdGE0WDk1dEN2Y25QeXdsNEJYc2FFQWpHQzdJVnkKY0xpc3hYc0d3SjlvL3k4OHFGenU1UW1HVzMyWndhZ0daTkRHTVU1N29aTm9pWHhINVB0S1RJOVNaWHZYTEUwdQozSWR2U21qTgotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==","cidr":"172.20.0.0/16"},"containerd":{},"instance":{"localStorage":{},"storage":{},"network":{}},"kubelet":{"config":{"clusterDNS":["172.20.0.10"],"maxPods":17},"flags":[[2026-12-19T14:41:59.979981]"--node-labels=eks.amazonaws.com/nodegroup-image=ami-0c4b9ef5f9400717a,eks.amazonaws.com/capacityType=ON_DEMAND,eks.amazonaws.com/nodegroup=roboshop-dev-ng"]},"nvidiaContainerRuntime":{}},"status":{"instance":{"id":"i-03a70a5ccd94f8637","region":"us-east-1","type":"t3.medium","availabilityZone":"us-east-1a","mac":"02:ff:c7:8e:aa:dd","privateDnsName":"ip-10-0-11-89.ec2.internal"},"default":{"sandboxImage":"localhost/kubernetes/pause:latest"},"kubeletVersion":"v1.37.3","osDistro":"al2023"}}}
+[    8.926402] nodeadm[2108]: info init/init.go:92 Validating configuration..
+[    8.929965] nodeadm[2108]: info init/init.go:97 Creating daemon manager..
+[    8.931206] nodeadm[2108]: info init/init.go:144 Setting up system run aspects...
+[    8.932477] nodeadm[2108]: info init/init.go:265 Setting up system aspect.. {"name": "marker"}
+[    8.933809] nodeadm[2108]: info init/init.go:269 Set up system aspect {"name": "marker"}
+[    8.935118] nodeadm[2108]: info init/init.go:265 Setting up system aspect.. {"name": "ebs-storage"}
+[    8.936549] nodeadm[2108]: info system/ebs_storage.go:30 No EBS storage volumes configured
+[    8.937812] nodeadm[2108]: info init/init.go:269 Set up system aspect {"name": "ebs-storage"}
+[    8.939173] nodeadm[2108]: info init/init.go:265 Setting up system aspect.. {"name": "local-disk"}
+[    8.940588] nodeadm[2108]: info system/local_disk.go:24 Not configuring local disks!
+[    8.941764] nodeadm[2108]: info init/init.go:269 Set up system aspect {"name": "local-disk"}
+[    8.943082] nodeadm[2108]: info init/init.go:154 Running daemons...
+[    8.944053] nodeadm[2108]: info init/init.go:246 Ensuring daemon is running.. {"name": "containerd"}
+[    9.593421] nodeadm[2108]: info init/init.go:250 Daemon is running {"name": "containerd"}
+[    9.594987] nodeadm[2108]: info init/init.go:252 Running post-launch tasks.. {"name": "containerd"}
+[    9.596652] nodeadm[2108]: info init/init.go:256 Finished post-launch tasks {"name": "containerd"}
+[    9.598296] nodeadm[2108]: info init/init.go:246 Ensuring daemon is running.. {"name": "kubelet"}
+[    9.767103] nodeadm[2108]: info init/init.go:250 Daemon is running {"name": "kubelet"}
+[    9.772161] nodeadm[2108]: info init/init.go:252 Running post-launch tasks.. {"name": "kubelet"}
+[    9.773797] nodeadm[2108]: info init/init.go:256 Finished post-launch tasks {"name": "kubelet"}
+[    9.775332] nodeadm[2108]: info init/init.go:160 done! {"duration": 0.886440193}
+
+Amazon Linux 2023.12.20261215
+Kernel 6.18.65-133.195.amzn2023.x86_64 on an x86_64 (-)
+
+
