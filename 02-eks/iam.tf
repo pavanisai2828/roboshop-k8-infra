@@ -26,28 +26,29 @@ resource "aws_iam_role_policy_attachment" "eks_cluster_policy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
-resource "aws_iam_role" "worker_node_Role" {
-    name= "${var.cluster_name}-worker-node-role"
-    assume_role_policy = jsondecode(
-        {
-            Version= "2012-10-17"
-            Statement= [
-                {
-                    Effect ="Allow"
-                    Principal= {
-                        Service= "ec2.amazonaws.com"
-                    }
-                    Action= "sts:AssumeRole"
-                }
-            ]
+# Worker Node IAM Role
 
+resource "aws_iam_role" "worker_node_role" {
+  name = "${var.cluster_name}-worker-node-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Principal = {
+          Service = "ec2.amazonaws.com"
         }
-    )
-    tags={
-        Name        = "${var.cluster_name}-worker-node-role"
-        Environment = var.environment
-        Project     = var.project_name       
-    }
+        Action = "sts:AssumeRole"
+      }
+    ]
+  })
+
+  tags = {
+    Name        = "${var.cluster_name}-worker-node-role"
+    Environment = var.environment
+    Project     = var.project_name
+  }
 }
 
 # Attach Worker Node Policy
