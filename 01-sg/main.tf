@@ -8,3 +8,5 @@ resource "aws_security_group" "worker_node" {
         Project= var.project_name
     }
 }
+
+
