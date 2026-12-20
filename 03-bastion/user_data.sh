@@ -19,4 +19,20 @@ chmod +x /usr/local/bin/kubectl
 aws --version
 kubectl version --client
 
+
+# Install Helm
+echo "Installing Helm..."
+
+curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+# Verify Helm installation
+if command -v helm &> /dev/null; then
+    echo "Helm installed successfully"
+    helm version
+else
+    echo "Helm installation failed"
+    exit 1
+fi
+
+
 echo "Bastion tools installation completed"
