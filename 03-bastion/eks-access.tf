@@ -7,6 +7,7 @@ resource "aws_eks_access_entry" "bastion" {
 }
 
 # Grant Kubernetes administrator permissions to bastion
+
 resource "aws_eks_access_policy_association" "bastion_admin" {
   cluster_name  = "roboshop-dev"
   principal_arn = aws_iam_role.bastion.arn
@@ -16,4 +17,8 @@ resource "aws_eks_access_policy_association" "bastion_admin" {
   access_scope {
     type = "cluster"
   }
+
+  depends_on = [
+    aws_eks_access_entry.bastion
+  ]
 }
