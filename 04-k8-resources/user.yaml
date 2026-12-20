@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: user
-  namespace: roboshop-version2
+  namespace: roboshop
 data:
   MONGO: "true"
   REDIS_URL: 'redis://redis:6379'
@@ -12,7 +12,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: user
-  namespace: roboshop-version2
+  namespace: roboshop
   labels:
     project: roboshop
     tier: user
@@ -51,7 +51,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: user
-  namespace: roboshop-version2
+  namespace: roboshop
   labels:
     project: roboshop
     tier: user
@@ -72,7 +72,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: user
-  namespace: roboshop-version2
+  namespace: roboshop
   labels:
     project: user
     tier: user
