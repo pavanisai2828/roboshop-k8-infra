@@ -21,7 +21,7 @@ variable "ami_id" {
 
 variable "ssh_allowed_cidr" {
   description = "Your public IP allowed to SSH into bastion"
-  default     = "106.214.2.153/32"
+  default     = "122.183.36.80/32"
 }
 
 variable "bastion_subnet_id" {
