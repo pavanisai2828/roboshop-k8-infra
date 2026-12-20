@@ -1,0 +1,24 @@
+
+resource "aws_instance" "bastion" {
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  subnet_id              = var.bastion_subnet_id
+  vpc_security_group_ids = [aws_security_group.bastion.id]
+
+  associate_public_ip_address = true
+
+  root_block_device {
+    volume_size = 20
+    volume_type = "gp3"
+
+    tags = {
+      Name = "${var.project_name}-${var.environment}-bastion-root-volume"
+    }
+  }
+
+  tags = {
+    Name        = "${var.project_name}-${var.environment}-bastion"
+    Environment = var.environment
+    Project     = var.project_name
+  }
+}
