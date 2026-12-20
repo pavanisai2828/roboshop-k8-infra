@@ -7,7 +7,7 @@ curl -fsSLo awscliv2.zip \
   "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip"
 
 unzip -q awscliv2.zip
-./aws/install
+./aws/install --update
 
 # Install kubectl matching the EKS Kubernetes 1.37 cluster
 curl -fsSLo /usr/local/bin/kubectl \
