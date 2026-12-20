@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 dnf install  -y curl unzip
 # Install AWS CLI v2
 cd /tmp
