@@ -24,6 +24,7 @@ resource "aws_iam_role" "bastion" {
 }
 
 # Allow bastion to describe the EKS cluster
+
 resource "aws_iam_role_policy" "bastion_eks" {
   name = "${var.project_name}-${var.environment}-bastion-eks-policy"
   role = aws_iam_role.bastion.id
@@ -34,13 +35,15 @@ resource "aws_iam_role_policy" "bastion_eks" {
       {
         Effect = "Allow"
         Action = [
-          "eks:DescribeCluster"
+          "eks:DescribeCluster",
+          "eks:ListAddons"
         ]
         Resource = "*"
       }
     ]
   })
 }
+
 
 # Instance profile connects IAM role to EC2
 resource "aws_iam_instance_profile" "bastion" {
