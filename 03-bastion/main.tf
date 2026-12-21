@@ -6,7 +6,9 @@ resource "aws_instance" "bastion" {
   vpc_security_group_ids = [aws_security_group.bastion.id]
   user_data = file("${path.module}/user_data.sh")
   user_data_replace_on_change = true
-
+  lifecycle {
+    ignore_changes = [user_data]
+  }
   associate_public_ip_address = true
   iam_instance_profile = aws_iam_instance_profile.bastion.name
   root_block_device {
