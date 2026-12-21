@@ -1,4 +1,55 @@
 
+# IAM trust policy for EKS OIDC
+data "aws_iam_policy_document" "assume_role" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [var.oidc_provider_arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_provider}:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_provider}:sub"
+      values   = [
+        "system:serviceaccount:kube-system:aws-load-balancer-controller"
+      ]
+    }
+  }
+}
+
+# Create IAM role
+resource "aws_iam_role" "alb_controller" {
+  name               = "roboshop-dev-aws-load-balancer-controller-role"
+  assume_role_policy = data.aws_iam_policy_document.assume_role.json
+
+  tags = {
+    Name        = "roboshop-dev-alb-controller"
+    Environment = var.environment
+    Project     = var.project_name
+  }
+}
+
+# Attach IAM policy to role
+resource "aws_iam_role_policy_attachment" "alb_controller" {
+  role       = aws_iam_role.alb_controller.name
+  policy_arn = aws_iam_policy.alb_controller.arn
+}
+
+# Output IAM role ARN
+output "alb_controller_role_arn" {
+  value = aws_iam_role.alb_controller.arn
+}
+
+
 resource "aws_iam_policy" "alb_controller" {
   name = "AWSLoadBalancerControllerIAMPolicy-roboshop-dev"
 
