@@ -11,6 +11,8 @@ data:
   AMQP_HOST: "rabbitmq"
   AMQP_USER:  roboshop
   AMQP_PASS: roboshop123
+  USER_HOST: "user"
+  USER_PORT: "8080"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -36,6 +38,7 @@ spec:
         tier: payment
         component: payment
     spec:
+      enableServiceLinks: false
       containers:
       - name: payment
         image: joindevops/payment:4.0.0
