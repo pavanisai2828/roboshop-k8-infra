@@ -36,3 +36,13 @@ fi
 
 
 echo "Bastion tools installation completed"
+
+# Install Terraform
+dnf install -y yum-utils
+
+yum-config-manager --add-repo \
+https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+
+dnf install -y terraform
+
+terraform --version
