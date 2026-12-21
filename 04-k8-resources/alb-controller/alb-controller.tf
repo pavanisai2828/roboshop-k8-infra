@@ -19,7 +19,7 @@ data "aws_iam_policy_document" "assume_role" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc_provider}:sub"
-      values   = [
+      values = [
         "system:serviceaccount:kube-system:aws-load-balancer-controller"
       ]
     }
