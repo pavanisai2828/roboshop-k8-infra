@@ -1,4 +1,3 @@
-
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -12,7 +11,9 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-    - http:
+    # Frontend routing
+    - host: shop.pavani-roboshop.online
+      http:
         paths:
           - path: /
             pathType: Prefix
@@ -21,3 +22,15 @@ spec:
                 name: frontend
                 port:
                   number: 80
+
+    # Catalogue routing
+    - host: catalogue.pavani-roboshop.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: catalogue
+                port:
+                  number: 8080
