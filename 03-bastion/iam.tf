@@ -52,6 +52,7 @@ resource "aws_iam_instance_profile" "bastion" {
 }
 
 # Allow bastion to view Route 53 hosted zones
+# Allow bastion to manage Route 53 DNS records
 resource "aws_iam_role_policy" "bastion_route53" {
   name = "${var.project_name}-${var.environment}-bastion-route53-policy"
   role = aws_iam_role.bastion.id
@@ -59,14 +60,22 @@ resource "aws_iam_role_policy" "bastion_route53" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
-    {
-      Effect = "Allow"
-      Action = [
-        "route53:ChangeResourceRecordSets",
-        "route53:ListResourceRecordSets"
-      ]
-      Resource = "arn:aws:route53:::hostedzone/Z044744814898915565Q6"
-    }
+      {
+        Effect = "Allow"
+        Action = [
+          "route53:ListHostedZonesByName",
+          "route53:GetHostedZone"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "route53:ChangeResourceRecordSets",
+          "route53:ListResourceRecordSets"
+        ]
+        Resource = "arn:aws:route53:::hostedzone/Z044744814898915565Q6"
+      }
     ]
   })
 }
