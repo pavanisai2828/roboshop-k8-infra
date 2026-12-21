@@ -1,3 +1,4 @@
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -8,10 +9,11 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
     alb.ingress.kubernetes.io/healthcheck-path: /
+
 spec:
   ingressClassName: alb
   rules:
-    # Frontend routing
+    # Frontend
     - host: shop.pavani-roboshop.online
       http:
         paths:
@@ -23,7 +25,7 @@ spec:
                 port:
                   number: 80
 
-    # Catalogue routing
+    # Catalogue
     - host: catalogue.pavani-roboshop.online
       http:
         paths:
@@ -32,5 +34,53 @@ spec:
             backend:
               service:
                 name: catalogue
+                port:
+                  number: 8080
+
+    # User
+    - host: user.pavani-roboshop.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: user
+                port:
+                  number: 8080
+
+    # Cart
+    - host: cart.pavani-roboshop.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cart
+                port:
+                  number: 8080
+
+    # Shipping
+    - host: shipping.pavani-roboshop.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shipping
+                port:
+                  number: 8080
+
+    # Payment
+    - host: payment.pavani-roboshop.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: payment
                 port:
                   number: 8080
