@@ -50,3 +50,23 @@ resource "aws_iam_instance_profile" "bastion" {
   name = "${var.project_name}-${var.environment}-bastion-profile"
   role = aws_iam_role.bastion.name
 }
+
+# Allow bastion to view Route 53 hosted zones
+resource "aws_iam_role_policy" "bastion_route53" {
+  name = "${var.project_name}-${var.environment}-bastion-route53-policy"
+  role = aws_iam_role.bastion.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "route53:ListHostedZonesByName",
+          "route53:GetHostedZone"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
